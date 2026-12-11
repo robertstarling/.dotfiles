@@ -48,6 +48,11 @@ add_ssh_port_56312() {
   sudo sed -i '/^#Port 22$/c\Port 22\nPort 56321' /etc/ssh/sshd_config
   sudo ufw allow 56321/tcp
   sudo service ssh restart
+  # Ubuntu 24.04+ uses systemd socket activation; regenerate the socket's listen ports.
+  if systemctl list-unit-files ssh.socket >/dev/null 2>&1; then
+    sudo systemctl daemon-reload
+    sudo systemctl restart ssh.socket
+  fi
   sudo ss -tuln | grep 56321
 }
 
@@ -58,6 +63,7 @@ setup_devbox_config() {
     echo "$filename already exists, skipping."
     return
   fi
+  mkdir -p "$(dirname "$filename")"
   cp "$HOME/nc-devbox/docs/examples/config.yaml" "$filename"
   sed -i "s/resource_group: .*/resource_group: $1/" "$filename"
   sed -i 's/time_to_live: .*/time_to_live: "1 month"/' "$filename"
