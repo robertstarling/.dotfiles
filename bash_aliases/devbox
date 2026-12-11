@@ -34,3 +34,14 @@ echo "To extend: janitor_reset -g $devboxRG -s $devboxSub -f monthly"
 
 # Reset janitor tag on the devbox resource group whenever we log into azure to prevent automated cleanup while the devbox is in use.
 alias azl='azure_login && janitor_reset $devboxRG $devboxSub'
+
+# Remind about the weekly devbox deallocation (devbox-weekly-deallocate.timer).
+if systemctl cat devbox-weekly-deallocate.timer >/dev/null 2>&1; then
+  if [ -e "$HOME/.no-weekly-shutdown" ]; then
+    echo "WARNING: weekly deallocation is skipped while ~/.no-weekly-shutdown exists; delete it to re-enable."
+  else
+    next_shutdown=$(systemctl show devbox-weekly-deallocate.timer -p NextElapseUSecRealtime --value)
+    next_shutdown=$(TZ=America/Los_Angeles date -d "$next_shutdown" '+%a %d %b %H:%M %Z' 2>/dev/null || echo "$next_shutdown")
+    echo "INFO: this devbox deallocates weekly; next: $next_shutdown. Skip with: touch ~/.no-weekly-shutdown"
+  fi
+fi
