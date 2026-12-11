@@ -17,7 +17,6 @@ setup_bash_aliases() {
     'source "$HOME/.dotfiles/bash_aliases/common-go"'
     'source "$HOME/.dotfiles/bash_aliases/devbox"'
     'source "$HOME/.dotfiles/bash_aliases/devbox-go"'
-    'source "$HOME/.dotfiles/bash_aliases/gnome-keyring"'
     "export devboxRG=$devboxRG"
     "export devboxSub=ba2d1b49-6fc3-4223-bd59-0ba7878b5fb3"
   )
@@ -120,13 +119,10 @@ setup_gpg_config() {
   echo "GPG config updated."
 }
 
-install_gnome_keyring() {
-  if dpkg -s gnome-keyring libsecret-1-0 dbus-x11 &>/dev/null; then
-    echo "gnome-keyring already installed, skipping."
-    return
-  fi
-  sudo apt-get update -qq && sudo apt-get install -y -qq gnome-keyring libsecret-1-0 dbus-x11
-  echo "gnome-keyring installed successfully."
+link_copilot_devbox_instructions() {
+  mkdir -p "$HOME/.copilot"
+  ln -sfn "$HOME/.dotfiles/links/copilot-devbox-instructions.md" "$HOME/.copilot/copilot-instructions.md"
+  echo "Linked Copilot devbox instructions."
 }
 
 install_tmux() {
@@ -145,8 +141,8 @@ main() {
   setup_bash_aliases $devboxRG
   install_tmux
   setup_gpg_config
-  install_gnome_keyring
   add_ssh_port_56312
+  link_copilot_devbox_instructions
   setup_devbox_config $devboxRG
   echo "All setup tasks complete for: $0. Your environment is ready to go!"
 }

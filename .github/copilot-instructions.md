@@ -7,7 +7,7 @@ This is a personal dotfiles repository that bootstraps Linux development environ
 1. **Setup scripts** (root `setup*.sh`) — Entry points that orchestrate installation. There are environment-specific variants:
    - `setup.sh` — Base setup (tmux, Azure CLI, SSH key, shared repo config)
    - `setup-common.sh` — Minimal setup (tmux only, creates GitHub SSH key)
-   - `setup-nc-devbox.sh` — Azure devbox additions (bash aliases, gnome-keyring, MCP links, SSH port)
+   - `setup-nc-devbox.sh` — Azure devbox additions (bash aliases, MCP links, SSH port)
    - `setup-wsl.sh` — WSL-specific bash aliases
 
 2. **Installer scripts** (`src/install_*.sh`) — Each installs one tool idempotently. Called by setup scripts, not directly.

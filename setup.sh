@@ -15,7 +15,7 @@ usage() {
   echo "Options:"
   echo "  (none)                 Base setup: tmux, GitHub SSH key, dotfile links"
   echo "  wsl                    Base setup + WSL environment (socat, Windows GCM)"
-  echo "  nc-devbox RG           Base setup + Azure devbox (bash aliases, gnome-keyring, SSH port, MCP links)"
+  echo "  nc-devbox RG           Base setup + Azure devbox (bash aliases, SSH port, MCP links)"
   exit 1
 }
 
